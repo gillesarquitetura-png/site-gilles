@@ -73,6 +73,7 @@
     /* Estilo de barra de rolagem discreta */
     ::-webkit-scrollbar {
       width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #101010;
@@ -177,7 +178,7 @@
     <!-- Imagem de fundo arquitetônica -->
     <div class="absolute inset-0 z-0">
       <img
-        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85"
+        src="img/63refuge-capa.jpg"
         alt="Arquitetura de interiores contemporânea com madeira quente e iluminação linear"
         onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/141414/E6D8C3?text=Gilles+Arquitetura';"
         class="w-full h-full object-cover object-center scale-[1.02]"
@@ -270,8 +271,8 @@
           <div class="relative p-3 border border-hairline bg-chumboAlt/40 rounded-[2px]">
             <div class="aspect-[4/5] w-full overflow-hidden bg-chumboDeep">
               <img
-                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85"
-                alt="Interior minimalista com texturas naturais e marcenaria sob medida"
+                src="img/linde-lavabo.jpg"
+                alt="Detalhe arquitetônico com pedra natural retroiluminada e acabamento fino"
                 onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1A1A1A/E6D8C3?text=Gilles+Arquitetura';"
                 class="w-full h-full object-cover"
               />
@@ -696,7 +697,7 @@
     </svg>
   </a>
 
-  <!-- ==================== MODAL DETALHADO DE PROJETO ==================== -->
+  <!-- ==================== MODAL DETALHADO DE PROJETO (COM GALERIA) ==================== -->
   <div
     id="projectModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6 opacity-0 transition-opacity duration-300"
@@ -704,13 +705,13 @@
     aria-modal="true"
     aria-labelledby="modalProjectTitle"
   >
-    <div id="projectModalPanel" class="relative w-full max-w-4xl bg-chumboAlt border border-hairline rounded-[2px] overflow-hidden transform scale-95 transition-transform duration-300 max-h-[92vh] flex flex-col">
+    <div id="projectModalPanel" class="relative w-full max-w-5xl bg-chumboAlt border border-hairline rounded-[2px] overflow-hidden transform scale-95 transition-transform duration-300 max-h-[92vh] flex flex-col">
       <!-- Botão Fechar -->
       <button
         id="closeProjectModalBtn"
         type="button"
         aria-label="Fechar detalhes do projeto"
-        class="absolute top-4 right-4 z-10 w-10 h-10 bg-chumboDeep/80 border border-hairline text-offwhite hover:text-champanhe hover:border-champanhe/60 flex items-center justify-center rounded-[2px] transition-colors cursor-pointer"
+        class="absolute top-4 right-4 z-20 w-10 h-10 bg-chumboDeep/85 border border-hairline text-offwhite hover:text-champanhe hover:border-champanhe/60 flex items-center justify-center rounded-[2px] transition-colors cursor-pointer"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18" />
@@ -720,10 +721,49 @@
 
       <!-- Conteúdo Rolável do Modal -->
       <div class="overflow-y-auto grid grid-cols-1 md:grid-cols-12">
-        <div class="md:col-span-7 bg-chumboDeep aspect-[4/3] md:aspect-auto md:min-h-[460px]">
-          <img id="modalProjectImage" src="" alt="" class="w-full h-full object-cover" />
+        <!-- Coluna Galeria de Imagens (7 colunas) -->
+        <div class="md:col-span-7 bg-chumboDeep flex flex-col">
+          <div class="relative aspect-[4/3] md:aspect-auto md:flex-1 md:min-h-[420px] overflow-hidden bg-chumboDeep">
+            <img id="modalProjectImage" src="" alt="" class="w-full h-full object-cover transition-opacity duration-300" />
+
+            <!-- Controles da Galeria (Anterior / Próxima) -->
+            <button
+              id="galleryPrevBtn"
+              type="button"
+              aria-label="Foto anterior"
+              class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-chumboDeep/75 backdrop-blur-sm border border-hairline text-offwhite hover:text-champanhe hover:border-champanhe/60 items-center justify-center rounded-[2px] transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
+
+            <button
+              id="galleryNextBtn"
+              type="button"
+              aria-label="Próxima foto"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-chumboDeep/75 backdrop-blur-sm border border-hairline text-offwhite hover:text-champanhe hover:border-champanhe/60 items-center justify-center rounded-[2px] transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </button>
+
+            <!-- Contador de Fotos -->
+            <span
+              id="galleryCounter"
+              class="hidden absolute bottom-3 right-3 z-10 px-3 py-1 bg-chumboDeep/80 backdrop-blur-sm border border-hairline text-[10px] uppercase tracking-[0.22em] text-champanhe"
+            ></span>
+          </div>
+
+          <!-- Faixa de Miniaturas (Thumbnails) -->
+          <div
+            id="modalThumbnails"
+            class="hidden gap-2 p-3 bg-chumboDeep border-t border-hairline overflow-x-auto"
+          ></div>
         </div>
 
+        <!-- Coluna Memorial Descritivo (5 colunas) -->
         <div class="md:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
           <div>
             <p id="modalProjectCategory" class="text-[9.5px] uppercase tracking-[0.28em] text-champanhe"></p>
@@ -753,10 +793,10 @@
     </div>
   </div>
 
-  <!-- ==================== SCRIPTS (Portfólio, Modal, Scroll Reveal, WhatsApp) ==================== -->
+  <!-- ==================== SCRIPTS (Portfólio, Galeria no Modal, Scroll Reveal, WhatsApp) ==================== -->
   <script>
     (function () {
-      // 1. Dados dos 6 Projetos Reais da Gilles Arquitetura
+      // 1. Dados dos Projetos da Gilles Arquitetura com Fotos Reais
       const projects = [
         {
           id: '136-unik',
@@ -765,20 +805,14 @@
           category: 'residencial',
           categoryLabel: 'Residencial',
           scope: 'Projeto de Interiores & Execução Completa (Turnkey)',
-          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+          image: 'img/136unik-capa.jpg',
+          gallery: [
+            'img/136unik-capa.jpg',
+            'img/136unik-cozinha.jpg',
+            'img/136unik-jantar.jpg',
+          ],
           description:
             'Integração fluida entre cozinha, jantar, estar e varanda. O projeto combina forro amadeirado contínuo, perfis lineares de LED, marcenaria sob medida em tons claros, contrastes precisos em preto, palhinha natural e jardim vertical, equilibrando funcionalidade cotidiana e acolhimento contemporâneo.',
-        },
-        {
-          id: 'casa-da-reserva',
-          title: 'Casa da Reserva',
-          location: 'Reserva Ibirapitanga, Santa Isabel',
-          category: 'residencial',
-          categoryLabel: 'Residencial',
-          scope: 'Projeto Arquitetônico, Interiores & Execução',
-          image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
-          description:
-            'Arquitetura de refúgio e monumentalidade integrada à paisagem. O pé-direito duplo banhado por luz natural e as amplas esquadrias de vidro diluem as fronteiras entre interior e natureza, com curadoria de materiais que equilibra o frescor do mármore, o calor da madeira e a sobriedade dos tons escuros.',
         },
         {
           id: '63-refuge',
@@ -787,9 +821,82 @@
           category: 'residencial',
           categoryLabel: 'Residencial',
           scope: 'Projeto de Interiores & Gerenciamento de Obra',
-          image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
+          image: 'img/63refuge-capa.jpg',
+          gallery: [
+            'img/63refuge-capa.jpg',
+            'img/63refuge-living.jpg',
+            'img/63refuge-varanda.jpg',
+            'img/63refuge-quarto.jpg',
+          ],
           description:
             'Oásis urbano concebido sob a premissa do acolhimento absoluto. Texturas naturais, amplos painéis amadeirados e uma iluminação indireta meticulosamente planejada criam um refúgio contemporâneo de desconexão, conforto térmico e serenidade visual.',
+        },
+        {
+          id: '71-spettacolo',
+          title: '71 Spettacolo',
+          location: 'Jardim da Saúde, São Paulo',
+          category: 'residencial',
+          categoryLabel: 'Residencial',
+          scope: 'Projeto Autoral & Execução Completa (111 m²)',
+          image: 'img/71spettacolo-capa.jpg',
+          gallery: [
+            'img/71spettacolo-capa.jpg',
+            'img/71spettacolo-sala.jpg',
+            'img/71spettacolo-cozinha.jpg',
+            'img/71spettacolo-banheiro.jpg',
+          ],
+          description:
+            'Apartamento de 111 m² entregue pela construtora e totalmente reinventado do conceito à entrega das chaves. A proposta privilegia ambientes amplos com integração fluida, paleta neutra atemporal e iluminação estratégica pensada para valorizar cada detalhe construtivo, resultando em um lar sofisticado, funcional e preciso.',
+        },
+        {
+          id: 'smarthome-ad',
+          title: 'SmartHome AD',
+          location: 'São Paulo, SP',
+          category: 'residencial',
+          categoryLabel: 'Residencial',
+          scope: 'Projeto Arquitetônico, Compatibilização & Entrega Turnkey',
+          image: 'img/smarthomead-capa.jpg',
+          gallery: [
+            'img/smarthomead-capa.jpg',
+            'img/smarthomead-sala.jpg',
+            'img/smarthomead-cozinha.jpg',
+            'img/smarthomead-varanda.jpg',
+          ],
+          description:
+            'Transformação conduzida do conceito à entrega das chaves com o desafio técnico de desenvolver o projeto arquitetônico integrando e compatibilizando a marcenaria previamente contratada pela cliente. Cada encontro construtivo, revestimento e ponto luminotécnico foi calibrado com precisão para garantir unidade estética, harmonia espacial e um resultado acima das expectativas.',
+        },
+        {
+          id: 'studio-pinheiros-hy',
+          title: 'Studio Pinheiros Hy',
+          location: 'Pinheiros, São Paulo',
+          category: 'residencial',
+          categoryLabel: 'Residencial',
+          scope: 'Projeto de Interiores & Execução Sob Medida',
+          image: 'img/pinheiroshy-capa.jpg',
+          gallery: [
+            'img/pinheiroshy-capa.jpg',
+            'img/pinheiroshy-cozinha.jpg',
+            'img/pinheiroshy-quarto.jpg',
+            'img/pinheiroshy-escritorio.jpg',
+          ],
+          description:
+            'Intervenção desenhada para abrir, integrar e refinar cada metro quadrado de um studio contemporâneo em Pinheiros. Soluções sob medida, marcenaria inteligente e curadoria precisa de materiais entregam funcionalidade plena, elegância silenciosa e um resultado autoral que traduz com fidelidade a identidade do morador.',
+        },
+        {
+          id: '154-vivacor',
+          title: '154 Vivacor',
+          location: 'São Paulo, SP',
+          category: 'residencial',
+          categoryLabel: 'Residencial',
+          scope: 'Projeto de Interiores & Reforma Completa',
+          image: 'img/vivacor-capa.jpg',
+          gallery: [
+            'img/vivacor-capa.jpg',
+            'img/vivacor-sala.jpg',
+            'img/vivacor-varanda.jpg',
+          ],
+          description:
+            'Mais do que uma renovação de acabamentos, este projeto partiu de um planejamento arquitetônico com propósito para reinventar a dinâmica do apartamento. A harmonia entre revestimentos, iluminação estratégica e escolhas sob medida cria ambientes leves, funcionais e acolhedores, elevando o conforto e o bem-estar na rotina dos moradores.',
         },
         {
           id: 'julius-baer',
@@ -798,9 +905,31 @@
           category: 'corporativo',
           categoryLabel: 'Corporativo',
           scope: 'Implantação Corporativa & Execução Turnkey',
-          image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
+          image: 'img/juliusbaer-escritorio.jpg',
+          gallery: [
+            'img/juliusbaer-escritorio.jpg',
+            'img/juliusbaer-capa.jpg',
+            'img/juliusbaer-descanso.jpg',
+            'img/juliusbaer-refeitorio.jpg',
+          ],
           description:
             'Arquitetura corporativa e excelência em larga escala no coração financeiro de São Paulo. Divisórias de vidro que maximizam a luz natural, forros amadeirados para conforto acústico e ampla área de descompressão pautada pelo design biofílico, unindo sobriedade institucional e bem-estar.',
+        },
+        {
+          id: 'fmf-advogados',
+          title: 'FMF Advogados',
+          location: 'Região da Paulista, São Paulo',
+          category: 'corporativo',
+          categoryLabel: 'Corporativo',
+          scope: 'Projeto Corporativo & Implantação Turnkey',
+          image: 'img/fmf-capa.jpg',
+          gallery: [
+            'img/fmf-capa.jpg',
+            'img/fmf-reuniao.jpg',
+            'img/fmf-staff.jpg',
+          ],
+          description:
+            'Concebido para a transição de uma equipe jurídica vinda de uma sede maior para uma planta mais compacta na região da Paulista. O partido arquitetônico adota linguagem contemporânea com referências aos escritórios americanos: base neutra e sóbria, madeira, tons escuros, divisórias em vidro e iluminação linear precisa. Cada decisão otimiza a área útil, organiza estações de trabalho, preserva a circulação e assegura privacidade onde necessário — entregando um espaço compacto sem sensação de aperto e com forte identidade institucional.',
         },
         {
           id: 'linde-odontologia',
@@ -809,7 +938,13 @@
           category: 'comercial',
           categoryLabel: 'Comercial & Clínicas',
           scope: 'Implantação Comercial, Interiores & Obra Completa',
-          image: 'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1200&q=85',
+          image: 'img/linde-capa.jpg',
+          gallery: [
+            'img/linde-capa.jpg',
+            'img/linde-lavabo.jpg',
+            'img/linde-avaliacao.jpg',
+            'img/linde-consultorio.jpg',
+          ],
           description:
             'Arquitetura de bem-estar e estética avançada. Iluminação cênica indireta, texturas orgânicas, árvore central escultural e lavabo em pedra iluminada traduzem exclusividade e proporcionam uma atmosfera de relaxamento imediato para a experiência premium do paciente.',
         },
@@ -820,9 +955,29 @@
           category: 'comercial',
           categoryLabel: 'Comercial & Clínicas',
           scope: 'Projeto Comercial & Implantação Turnkey',
-          image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85',
+          image: 'img/clucibarto-capa.jpg',
+          gallery: [
+            'img/clucibarto-capa.jpg',
+            'img/clucibarto-recepcao.jpg',
+            'img/clucibarto-integracao.jpg',
+          ],
           description:
             'Design sensorial e identidade de alta performance. A integração de jardins verticais, painéis amadeirados e linhas de LED transforma a recepção em um lounge de alto padrão, rompendo com a frieza tradicional dos espaços de saúde e elevando a percepção de valor da marca.',
+        },
+        {
+          id: 'casa-da-reserva',
+          title: 'Casa da Reserva',
+          location: 'Reserva Ibirapitanga, Santa Isabel',
+          category: 'residencial',
+          categoryLabel: 'Residencial',
+          scope: 'Projeto Arquitetônico, Interiores & Execução',
+          image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+          gallery: [
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+            'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85',
+          ],
+          description:
+            'Arquitetura de refúgio e monumentalidade integrada à paisagem. O pé-direito duplo banhado por luz natural e as amplas esquadrias de vidro diluem as fronteiras entre interior e natureza, com curadoria de materiais que equilibra o frescor do mármore, o calor da madeira e a sobriedade dos tons escuros.',
         },
       ];
 
@@ -834,7 +989,9 @@
 
         projectsGrid.innerHTML = filtered
           .map(
-            (project) => `
+            (project) => {
+              const photoCount = Array.isArray(project.gallery) && project.gallery.length > 0 ? project.gallery.length : 1;
+              return `
           <article
             data-project-id="${project.id}"
             class="project-card group cursor-pointer border border-hairline bg-chumboAlt/40 hover:border-champanhe/55 transition-all duration-500 rounded-[2px] overflow-hidden flex flex-col"
@@ -851,6 +1008,7 @@
               <span class="absolute top-4 left-4 px-3 py-1 bg-chumboDeep/80 backdrop-blur-sm border border-hairline text-[9px] uppercase tracking-[0.22em] text-champanhe">
                 ${project.categoryLabel}
               </span>
+              ${photoCount > 1 ? `<span class="absolute bottom-3 right-3 px-2.5 py-1 bg-chumboDeep/75 backdrop-blur-sm border border-hairline text-[9px] uppercase tracking-[0.18em] text-offwhite/85">${photoCount} fotos</span>` : ''}
             </div>
 
             <div class="p-6 flex-1 flex flex-col justify-between">
@@ -868,7 +1026,8 @@
               </div>
             </div>
           </article>
-        `
+        `;
+            }
           )
           .join('');
 
@@ -897,7 +1056,7 @@
 
       renderProjects('todos');
 
-      // 4. Modal de Projeto
+      // 4. Modal de Projeto com Galeria de Múltiplas Fotos
       const projectModal = document.getElementById('projectModal');
       const projectModalPanel = document.getElementById('projectModalPanel');
       const closeProjectModalBtn = document.getElementById('closeProjectModalBtn');
@@ -908,19 +1067,115 @@
       const modalProjectScope = document.getElementById('modalProjectScope');
       const modalProjectDesc = document.getElementById('modalProjectDesc');
       const modalProjectCta = document.getElementById('modalProjectCta');
+      const galleryPrevBtn = document.getElementById('galleryPrevBtn');
+      const galleryNextBtn = document.getElementById('galleryNextBtn');
+      const galleryCounter = document.getElementById('galleryCounter');
+      const modalThumbnails = document.getElementById('modalThumbnails');
 
-      function openProjectModal(project) {
-        modalProjectImage.src = project.image;
-        modalProjectImage.alt = `${project.title} — ${project.location}`;
+      let activeProject = null;
+      let activeGallery = [];
+      let activePhotoIndex = 0;
+
+      function updateGalleryView() {
+        if (!activeProject || activeGallery.length === 0) return;
+
+        const currentSrc = activeGallery[activePhotoIndex];
+        modalProjectImage.src = currentSrc;
+        modalProjectImage.alt = `${activeProject.title} — Foto ${activePhotoIndex + 1} de ${activeGallery.length}`;
         modalProjectImage.onerror = function () {
           this.onerror = null;
-          this.src = `https://placehold.co/900x700/1A1A1A/E6D8C3?text=${encodeURIComponent(project.title)}`;
+          this.src = `https://placehold.co/900x700/1A1A1A/E6D8C3?text=${encodeURIComponent(activeProject.title)}`;
         };
+
+        const hasMultiple = activeGallery.length > 1;
+        galleryPrevBtn.classList.toggle('hidden', !hasMultiple);
+        galleryPrevBtn.classList.toggle('flex', hasMultiple);
+        galleryNextBtn.classList.toggle('hidden', !hasMultiple);
+        galleryNextBtn.classList.toggle('flex', hasMultiple);
+        galleryCounter.classList.toggle('hidden', !hasMultiple);
+
+        if (hasMultiple) {
+          galleryCounter.textContent = `${activePhotoIndex + 1} / ${activeGallery.length}`;
+          modalThumbnails.classList.remove('hidden');
+          modalThumbnails.classList.add('flex');
+
+          modalThumbnails.querySelectorAll('button').forEach((thumbBtn, idx) => {
+            if (idx === activePhotoIndex) {
+              thumbBtn.classList.add('border-champanhe', 'opacity-100');
+              thumbBtn.classList.remove('border-transparent', 'opacity-50');
+            } else {
+              thumbBtn.classList.remove('border-champanhe', 'opacity-100');
+              thumbBtn.classList.add('border-transparent', 'opacity-50');
+            }
+          });
+        } else {
+          modalThumbnails.classList.add('hidden');
+          modalThumbnails.classList.remove('flex');
+        }
+      }
+
+      function renderThumbnails() {
+        if (activeGallery.length <= 1) {
+          modalThumbnails.innerHTML = '';
+          return;
+        }
+
+        modalThumbnails.innerHTML = activeGallery
+          .map(
+            (src, idx) => `
+          <button
+            type="button"
+            data-index="${idx}"
+            aria-label="Ver foto ${idx + 1}"
+            class="shrink-0 w-20 h-14 overflow-hidden border transition-all duration-300 rounded-[2px] cursor-pointer ${idx === 0 ? 'border-champanhe opacity-100' : 'border-transparent opacity-50 hover:opacity-85'}"
+          >
+            <img
+              src="${src}"
+              alt="${activeProject.title} — Miniatura ${idx + 1}"
+              onerror="this.onerror=null;this.src='https://placehold.co/160x112/1A1A1A/E6D8C3?text=${idx + 1}';"
+              class="w-full h-full object-cover"
+            />
+          </button>
+        `
+          )
+          .join('');
+
+        modalThumbnails.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activePhotoIndex = Number(btn.dataset.index);
+            updateGalleryView();
+          });
+        });
+      }
+
+      function showPrevPhoto() {
+        if (activeGallery.length <= 1) return;
+        activePhotoIndex = (activePhotoIndex - 1 + activeGallery.length) % activeGallery.length;
+        updateGalleryView();
+      }
+
+      function showNextPhoto() {
+        if (activeGallery.length <= 1) return;
+        activePhotoIndex = (activePhotoIndex + 1) % activeGallery.length;
+        updateGalleryView();
+      }
+
+      galleryPrevBtn.addEventListener('click', showPrevPhoto);
+      galleryNextBtn.addEventListener('click', showNextPhoto);
+
+      function openProjectModal(project) {
+        activeProject = project;
+        activeGallery = Array.isArray(project.gallery) && project.gallery.length > 0 ? project.gallery : [project.image];
+        activePhotoIndex = 0;
+
         modalProjectCategory.textContent = project.categoryLabel;
         modalProjectTitle.textContent = project.title;
         modalProjectLocation.textContent = project.location;
         modalProjectScope.textContent = project.scope;
         modalProjectDesc.textContent = project.description;
+
+        renderThumbnails();
+        updateGalleryView();
 
         projectModal.classList.remove('hidden');
         projectModal.classList.add('flex');
@@ -993,11 +1248,14 @@
       closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
       mobileNavLinks.forEach((link) => link.addEventListener('click', closeMobileMenu));
 
-      // Fechar modais com Escape
+      // Atalhos de teclado: Escape fecha modais; Setas navegam na galeria
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!projectModal.classList.contains('hidden')) closeProjectModal();
           if (!mobileDrawer.classList.contains('hidden')) closeMobileMenu();
+        } else if (!projectModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') showPrevPhoto();
+          if (e.key === 'ArrowRight') showNextPhoto();
         }
       });
 
