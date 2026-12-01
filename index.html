@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gilles Arquitetura &amp; Interiores | Projetos Autorais e Obras Turnkey em São Paulo</title>
+  <meta name="description" content="Gilles Arquitetura & Interiores — Liderado pelo arquiteto Gileade Gonçalves. Projetos autorais, gestão integral e execução de obras no modelo Turnkey em São Paulo." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial/Títulos) e Montserrat (Textos/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chumbo: '#141414',
+            chumboAlt: '#1A1A1A',
+            chumboDeep: '#101010',
+            offwhite: '#F5F2EB',
+            areia: '#A8A298',
+            champanhe: '#E6D8C3',
+            dourado: '#C5B396',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Configurações base e suavização tipográfica */
+    html, body {
+      background-color: #141414;
+      color: #F5F2EB;
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Bordas sutis na paleta champanhe */
+    .border-hairline {
+      border-color: rgba(230, 216, 195, 0.16);
+    }
+
+    /* Animação suave de entrada ao rolar (Scroll Reveal) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Zoom suave nas fotografias do portfólio */
+    .project-card img {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Estilo de barra de rolagem discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101010;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(230, 216, 195, 0.25);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(230, 216, 195, 0.45);
+    }
+
+    /* Select customizado no tema escuro */
+    select option {
+      background-color: #1A1A1A;
+      color: #F5F2EB;
+    }
+  </style>
+</head>
+<body class="bg-chumbo text-offwhite selection:bg-champanhe selection:text-chumbo">
+
+  <!-- ==================== 1. NAVBAR FIXA ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 md:h-24 flex items-center justify-between">
+      <!-- Logotipo -->
+      <a href="#topo" class="group flex flex-col items-start focus:outline-none">
+        <span class="font-serif text-2xl md:text-[28px] font-normal tracking-[0.34em] text-offwhite leading-none pl-[0.04em] group-hover:text-champanhe transition-colors">
+          GILLES
+        </span>
+        <span class="mt-1 text-[8px] md:text-[8.5px] font-normal uppercase tracking-[0.36em] text-champanhe/80">
+          ARQUITETURA &amp; INTERIORES
+        </span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-9">
+        <a href="#escritorio" class="text-[11px] font-normal uppercase tracking-[0.2em] text-offwhite/80 hover:text-champanhe transition-colors">O Escritório</a>
+        <a href="#atuacao" class="text-[11px] font-normal uppercase tracking-[0.2em] text-offwhite/80 hover:text-champanhe transition-colors">Atuação</a>
+        <a href="#projetos" class="text-[11px] font-normal uppercase tracking-[0.2em] text-offwhite/80 hover:text-champanhe transition-colors">Projetos</a>
+        <a href="#metodologia" class="text-[11px] font-normal uppercase tracking-[0.2em] text-offwhite/80 hover:text-champanhe transition-colors">Metodologia</a>
+        <a href="#contato" class="text-[11px] font-normal uppercase tracking-[0.2em] text-offwhite/80 hover:text-champanhe transition-colors">Contato</a>
+        <a href="#contato" class="ml-2 px-6 py-2.5 border border-champanhe/70 text-champanhe text-[10.5px] font-medium uppercase tracking-[0.2em] hover:bg-champanhe hover:text-chumbo transition-all duration-300 rounded-[2px]">
+          Iniciar Projeto
+        </a>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        class="lg:hidden p-2.5 text-offwhite hover:text-champanhe transition-colors focus:outline-none"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="9" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu Mobile Drawer (Tela Cheia) -->
+  <div
+    id="mobileDrawer"
+    class="fixed inset-0 z-50 bg-chumboDeep/98 backdrop-blur-md hidden flex-col justify-between px-8 py-10 opacity-0 transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu mobile"
+  >
+    <div class="flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-serif text-2xl tracking-[0.34em] text-offwhite">GILLES</span>
+        <span class="mt-1 text-[8px] uppercase tracking-[0.34em] text-champanhe/80">ARQUITETURA &amp; INTERIORES</span>
+      </div>
+      <button id="closeMobileMenuBtn" type="button" aria-label="Fechar menu" class="p-3 text-offwhite/80 hover:text-champanhe transition-colors">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex flex-col items-center gap-7 text-center">
+      <a href="#escritorio" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.12em] text-offwhite hover:text-champanhe transition-colors">O Escritório</a>
+      <a href="#atuacao" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.12em] text-offwhite hover:text-champanhe transition-colors">Atuação</a>
+      <a href="#projetos" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.12em] text-offwhite hover:text-champanhe transition-colors">Projetos</a>
+      <a href="#metodologia" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.12em] text-offwhite hover:text-champanhe transition-colors">Metodologia</a>
+      <a href="#contato" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.12em] text-offwhite hover:text-champanhe transition-colors">Contato</a>
+      <a href="#contato" class="mobile-nav-link mt-4 px-8 py-3.5 bg-champanhe text-chumbo text-[11px] font-medium uppercase tracking-[0.22em] rounded-[2px]">
+        Iniciar Projeto
+      </a>
+    </nav>
+
+    <div class="text-center text-[10px] uppercase tracking-[0.2em] text-areia">
+      São Paulo, SP &nbsp;&bull;&nbsp; +55 11 97223-5440
+    </div>
+  </div>
+
+  <!-- ==================== 2. HERO SECTION (100vh) ==================== -->
+  <section id="topo" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+    <!-- Imagem de fundo arquitetônica -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85"
+        alt="Arquitetura de interiores contemporânea com madeira quente e iluminação linear"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/141414/E6D8C3?text=Gilles+Arquitetura';"
+        class="w-full h-full object-cover object-center scale-[1.02]"
+      />
+      <!-- Overlay escuro cinematográfico -->
+      <div class="absolute inset-0 bg-gradient-to-b from-chumboDeep/80 via-chumbo/70 to-chumbo"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-chumboDeep/75 via-transparent to-chumboDeep/50"></div>
+    </div>
+
+    <!-- Conteúdo Central do Hero -->
+    <div class="relative z-10 max-w-5xl mx-auto px-6 md:px-10 pt-24 pb-16 text-center flex flex-col items-center">
+      <p class="text-[10px] md:text-[11px] font-medium uppercase tracking-[0.34em] text-champanhe mb-6">
+        SÃO PAULO &nbsp;&bull;&nbsp; DESDE 2016
+      </p>
+
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-light text-offwhite leading-[1.08] tracking-[0.02em] max-w-4xl">
+        Arquitetura é arte, <span class="italic text-champanhe">precisão</span> e legado.
+      </h1>
+
+      <div class="my-7 h-[1px] w-16 bg-champanhe/60" aria-hidden="true"></div>
+
+      <p class="text-sm sm:text-base font-light text-offwhite/85 leading-relaxed max-w-2xl tracking-[0.02em]">
+        Projetos autorais, gestão integral e execução de obras no modelo Turnkey — do conceito à entrega das chaves nos segmentos residencial, corporativo e comercial.
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <a
+          href="#contato"
+          class="w-full sm:w-auto px-9 py-4 bg-champanhe text-chumbo text-[11px] font-medium uppercase tracking-[0.22em] hover:bg-offwhite transition-all duration-300 rounded-[2px]"
+        >
+          Solicitar Proposta
+        </a>
+        <a
+          href="#projetos"
+          class="w-full sm:w-auto px-9 py-4 border border-champanhe/45 text-offwhite text-[11px] font-normal uppercase tracking-[0.22em] hover:border-champanhe hover:bg-champanhe/10 transition-all duration-300 rounded-[2px]"
+        >
+          Explorar Portfólio
+        </a>
+      </div>
+    </div>
+
+    <!-- Indicador discreto de rolagem -->
+    <a href="#escritorio" aria-label="Rolar para O Escritório" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-champanhe/70 hover:text-champanhe transition-colors">
+      <span class="text-[9px] uppercase tracking-[0.3em]">Scroll</span>
+      <span class="w-[1px] h-9 bg-gradient-to-b from-champanhe/70 to-transparent"></span>
+    </a>
+  </section>
+
+  <!-- ==================== 3. SOBRE / HISTÓRIA E MANIFESTO ==================== -->
+  <section id="escritorio" class="bg-chumbo py-24 md:py-32 border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+
+        <!-- Coluna Texto Editorial (7 colunas) -->
+        <div class="lg:col-span-7 reveal">
+          <p class="text-[10px] font-medium uppercase tracking-[0.32em] text-champanhe mb-4">
+            O Escritório
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-offwhite leading-[1.15]">
+            A sensibilidade da arquitetura aliada ao <span class="italic text-champanhe">rigor da engenharia</span>.
+          </h2>
+
+          <div class="mt-8 space-y-5 text-sm md:text-[15px] font-light text-areia leading-[1.85]">
+            <p>
+              Liderado pelo arquiteto e urbanista <strong class="font-normal text-offwhite">Gileade Gonçalves</strong> — com atuação técnica consolidada desde 2012 e escritório fundado em 2016 em São Paulo —, a <strong class="font-normal text-offwhite">Gilles Arquitetura &amp; Interiores</strong> nasceu com o propósito de materializar espaços atemporais, precisos e profundamente alinhados à identidade de cada cliente.
+            </p>
+            <p>
+              Acreditamos que o processo de construir ou reformar deve ser tão refinado quanto o resultado final. Unimos criação autoral, planejamento orçamentário rigoroso e execução de acabamento fino para entregar previsibilidade de prazo e transparência absoluta em cada etapa.
+            </p>
+          </div>
+
+          <!-- Destaque Estratégico -->
+          <blockquote class="mt-8 pl-6 border-l border-champanhe/60 py-1">
+            <p class="font-serif italic text-xl md:text-2xl font-light text-offwhite/95 leading-relaxed">
+              “Absorvemos toda a complexidade técnica e burocrática da obra — inclusive assumindo a execução completa para clientes que já possuem projeto de outros escritórios.”
+            </p>
+          </blockquote>
+
+          <div class="mt-8 flex items-center gap-4">
+            <div class="h-[1px] w-10 bg-champanhe/60"></div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-champanhe">
+              Gileade Gonçalves &nbsp;&mdash;&nbsp; Arquiteto &amp; Diretor
+            </p>
+          </div>
+        </div>
+
+        <!-- Coluna Fotografia Vertical (5 colunas) -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative p-3 border border-hairline bg-chumboAlt/40 rounded-[2px]">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-chumboDeep">
+              <img
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85"
+                alt="Interior minimalista com texturas naturais e marcenaria sob medida"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1A1A1A/E6D8C3?text=Gilles+Arquitetura';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="mt-3 flex items-center justify-between px-1 text-[9.5px] uppercase tracking-[0.24em] text-areia">
+              <span>Excelência Construtiva</span>
+              <span class="text-champanhe">São Paulo, SP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faixa de Indicadores / Números -->
+      <div class="mt-20 pt-12 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 reveal">
+        <div class="border-l border-champanhe/25 pl-5">
+          <p class="font-serif text-3xl md:text-4xl font-light text-champanhe">+12 Anos</p>
+          <p class="mt-1.5 text-[11px] uppercase tracking-[0.18em] text-areia">Atuação Técnica</p>
+        </div>
+        <div class="border-l border-champanhe/25 pl-5">
+          <p class="font-serif text-3xl md:text-4xl font-light text-champanhe">Turnkey</p>
+          <p class="mt-1.5 text-[11px] uppercase tracking-[0.18em] text-areia">Entrega Chave na Mão</p>
+        </div>
+        <div class="border-l border-champanhe/25 pl-5">
+          <p class="font-serif text-3xl md:text-4xl font-light text-champanhe">ABNT &amp; IBAPE</p>
+          <p class="mt-1.5 text-[11px] uppercase tracking-[0.18em] text-areia">Rigor Normativo</p>
+        </div>
+        <div class="border-l border-champanhe/25 pl-5">
+          <p class="font-serif text-3xl md:text-4xl font-light text-champanhe">São Paulo</p>
+          <p class="mt-1.5 text-[11px] uppercase tracking-[0.18em] text-areia">Capital &amp; Região</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. PILARES DE ATUAÇÃO ==================== -->
+  <section id="atuacao" class="bg-chumboAlt py-24 md:py-32 border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl reveal">
+        <p class="text-[10px] font-medium uppercase tracking-[0.32em] text-champanhe mb-4">
+          Pilares de Atuação
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-offwhite leading-[1.15]">
+          Soluções integradas do traço inicial ao <span class="italic text-champanhe">acabamento fino</span>.
+        </h2>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Card 01 -->
+        <article class="reveal group p-8 md:p-10 bg-chumbo border border-hairline hover:border-champanhe/65 transition-all duration-500 rounded-[2px] flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-4xl font-light text-champanhe/60 group-hover:text-champanhe transition-colors">01</span>
+            <h3 class="mt-6 font-serif text-2xl font-normal text-offwhite leading-snug">
+              Arquitetura &amp; Interiores Autorais
+            </h3>
+            <div class="my-5 h-[1px] w-10 bg-champanhe/40 group-hover:w-16 transition-all duration-500"></div>
+            <p class="text-sm font-light text-areia leading-[1.8]">
+              Concepção personalizada, modelagem 3D, detalhamento executivo de marcenaria, luminotécnica e compatibilização rigorosa para residências, clínicas e espaços corporativos.
+            </p>
+          </div>
+          <p class="mt-8 text-[10px] uppercase tracking-[0.22em] text-champanhe/80">
+            Residencial &bull; Corporativo &bull; Clínicas
+          </p>
+        </article>
+
+        <!-- Card 02 -->
+        <article class="reveal group p-8 md:p-10 bg-chumbo border border-hairline hover:border-champanhe/65 transition-all duration-500 rounded-[2px] flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-4xl font-light text-champanhe/60 group-hover:text-champanhe transition-colors">02</span>
+            <h3 class="mt-6 font-serif text-2xl font-normal text-offwhite leading-snug">
+              Gestão Integral &amp; Execução Turnkey
+            </h3>
+            <div class="my-5 h-[1px] w-10 bg-champanhe/40 group-hover:w-16 transition-all duration-500"></div>
+            <p class="text-sm font-light text-areia leading-[1.8]">
+              Planejamento físico-financeiro, coordenação de fornecedores, mão de obra especializada, acabamento fino e responsabilidade técnica (RRT) — do projeto à entrega das chaves, ou executando projetos já existentes.
+            </p>
+          </div>
+          <p class="mt-8 text-[10px] uppercase tracking-[0.22em] text-champanhe/80">
+            Chave na Mão &bull; Controle de Prazo
+          </p>
+        </article>
+
+        <!-- Card 03 -->
+        <article class="reveal group p-8 md:p-10 bg-chumbo border border-hairline hover:border-champanhe/65 transition-all duration-500 rounded-[2px] flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-4xl font-light text-champanhe/60 group-hover:text-champanhe transition-colors">03</span>
+            <h3 class="mt-6 font-serif text-2xl font-normal text-offwhite leading-snug">
+              Inteligência Técnica &amp; Avaliações
+            </h3>
+            <div class="my-5 h-[1px] w-10 bg-champanhe/40 group-hover:w-16 transition-all duration-500"></div>
+            <p class="text-sm font-light text-areia leading-[1.8]">
+              Vistorias, medições, acompanhamento de obras financiadas (planilha PCI – Caixa Econômica Federal) e avaliações imobiliárias fundamentadas nas normas ABNT (NBR 14.653) e IBAPE.
+            </p>
+          </div>
+          <p class="mt-8 text-[10px] uppercase tracking-[0.22em] text-champanhe/80">
+            Laudos &bull; Perícias &bull; Planilha PCI
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PORTFÓLIO DE REALIZAÇÕES ==================== -->
+  <section id="projetos" class="bg-chumbo py-24 md:py-32 border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 reveal">
+        <div class="max-w-2xl">
+          <p class="text-[10px] font-medium uppercase tracking-[0.32em] text-champanhe mb-4">
+            Portfólio Selecionado
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-offwhite leading-[1.15]">
+            Obras que traduzem <span class="italic text-champanhe">identidade</span> e precisão.
+          </h2>
+        </div>
+
+        <!-- Filtros Interativos -->
+        <div id="portfolioFilters" class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filtrar projetos por categoria">
+          <button type="button" data-filter="todos" class="filter-btn active px-4 py-2 text-[10px] uppercase tracking-[0.2em] border border-champanhe bg-champanhe text-chumbo font-medium transition-all rounded-[2px] cursor-pointer">
+            Todos
+          </button>
+          <button type="button" data-filter="residencial" class="filter-btn px-4 py-2 text-[10px] uppercase tracking-[0.2em] border border-hairline text-areia hover:border-champanhe/60 hover:text-offwhite transition-all rounded-[2px] cursor-pointer">
+            Residencial
+          </button>
+          <button type="button" data-filter="comercial" class="filter-btn px-4 py-2 text-[10px] uppercase tracking-[0.2em] border border-hairline text-areia hover:border-champanhe/60 hover:text-offwhite transition-all rounded-[2px] cursor-pointer">
+            Comercial &amp; Clínicas
+          </button>
+          <button type="button" data-filter="corporativo" class="filter-btn px-4 py-2 text-[10px] uppercase tracking-[0.2em] border border-hairline text-areia hover:border-champanhe/60 hover:text-offwhite transition-all rounded-[2px] cursor-pointer">
+            Corporativo
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Projetos (Renderizado via JS) -->
+      <div id="projectsGrid" class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Cards injetados pelo script para manter o modal sincronizado -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. A JORNADA / METODOLOGIA ==================== -->
+  <section id="metodologia" class="bg-chumboDeep py-24 md:py-32 border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl reveal">
+        <p class="text-[10px] font-medium uppercase tracking-[0.32em] text-champanhe mb-4">
+          A Jornada do Projeto
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-offwhite leading-[1.15]">
+          Método claro para uma obra <span class="italic text-champanhe">sem sobressaltos</span>.
+        </h2>
+      </div>
+
+      <div class="mt-16 relative">
+        <!-- Linha horizontal conectora (Desktop) -->
+        <div class="hidden lg:block absolute top-6 left-0 right-0 h-[1px] bg-champanhe/20" aria-hidden="true"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <!-- Etapa 01 -->
+          <div class="reveal relative pt-2 lg:pt-12">
+            <div class="hidden lg:flex absolute top-3.5 left-0 w-5 h-5 rounded-full bg-chumboDeep border border-champanhe items-center justify-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-champanhe"></span>
+            </div>
+            <span class="font-serif text-3xl font-light text-champanhe">01</span>
+            <h3 class="mt-3 font-serif text-xl text-offwhite">Imersão &amp; Concepção</h3>
+            <p class="mt-3 text-xs md:text-[13px] font-light text-areia leading-[1.8]">
+              Escuta ativa da rotina ou do modelo de negócio, levantamento técnico, estudo preliminar de layout e aprovação do conceito visual em 3D.
+            </p>
+          </div>
+
+          <!-- Etapa 02 -->
+          <div class="reveal relative pt-2 lg:pt-12">
+            <div class="hidden lg:flex absolute top-3.5 left-0 w-5 h-5 rounded-full bg-chumboDeep border border-champanhe items-center justify-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-champanhe"></span>
+            </div>
+            <span class="font-serif text-3xl font-light text-champanhe">02</span>
+            <h3 class="mt-3 font-serif text-xl text-offwhite">Detalhamento Executivo</h3>
+            <p class="mt-3 text-xs md:text-[13px] font-light text-areia leading-[1.8]">
+              Elaboração dos cadernos técnicos completos, compatibilização de instalações, detalhamento de marcenaria, luminotécnica e especificação de revestimentos.
+            </p>
+          </div>
+
+          <!-- Etapa 03 -->
+          <div class="reveal relative pt-2 lg:pt-12">
+            <div class="hidden lg:flex absolute top-3.5 left-0 w-5 h-5 rounded-full bg-chumboDeep border border-champanhe items-center justify-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-champanhe"></span>
+            </div>
+            <span class="font-serif text-3xl font-light text-champanhe">03</span>
+            <h3 class="mt-3 font-serif text-xl text-offwhite">Planejamento &amp; Orçamento</h3>
+            <p class="mt-3 text-xs md:text-[13px] font-light text-areia leading-[1.8]">
+              Estruturação do cronograma físico-financeiro, equalização de propostas, curadoria de fornecedores e aprovações condominiais com RRT.
+            </p>
+          </div>
+
+          <!-- Etapa 04 -->
+          <div class="reveal relative pt-2 lg:pt-12">
+            <div class="hidden lg:flex absolute top-3.5 left-0 w-5 h-5 rounded-full bg-chumboDeep border border-champanhe items-center justify-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-champanhe"></span>
+            </div>
+            <span class="font-serif text-3xl font-light text-champanhe">04</span>
+            <h3 class="mt-3 font-serif text-xl text-offwhite">Execução Turnkey &amp; Entrega</h3>
+            <p class="mt-3 text-xs md:text-[13px] font-light text-areia leading-[1.8]">
+              Gestão rigorosa de canteiro, controle de qualidade de acabamento fino, vistorias técnicas e entrega das chaves com fidelidade absoluta ao projeto.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CONTATO & BRIEFING DIRETO ==================== -->
+  <section id="contato" class="bg-chumboAlt py-24 md:py-32 border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+
+        <!-- Coluna Esquerda: Informações Diretas -->
+        <div class="lg:col-span-5 reveal">
+          <p class="text-[10px] font-medium uppercase tracking-[0.32em] text-champanhe mb-4">
+            Contato
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-offwhite leading-[1.15]">
+            Vamos materializar o seu <span class="italic text-champanhe">próximo espaço</span>.
+          </h2>
+          <p class="mt-6 text-sm font-light text-areia leading-[1.8]">
+            Atendimento consultivo direto com o arquiteto Gileade Gonçalves para projetos autorais, reformas residenciais, implantações corporativas, execução de obras sobre projetos existentes e avaliações técnicas.
+          </p>
+
+          <div class="mt-10 space-y-5">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/5511972235440" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 text-offwhite/85 hover:text-champanhe transition-colors">
+              <span class="w-10 h-10 border border-hairline group-hover:border-champanhe/60 flex items-center justify-center rounded-[2px] shrink-0 transition-colors">
+                <svg class="w-4 h-4 text-champanhe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </span>
+              <div>
+                <span class="block text-[9.5px] uppercase tracking-[0.22em] text-areia">WhatsApp</span>
+                <span class="text-sm font-light tracking-[0.06em]">+55 11 97223-5440</span>
+              </div>
+            </a>
+
+            <!-- E-mail -->
+            <a href="mailto:gillesarquitetura@gmail.com" class="group flex items-center gap-4 text-offwhite/85 hover:text-champanhe transition-colors">
+              <span class="w-10 h-10 border border-hairline group-hover:border-champanhe/60 flex items-center justify-center rounded-[2px] shrink-0 transition-colors">
+                <svg class="w-4 h-4 text-champanhe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <div>
+                <span class="block text-[9.5px] uppercase tracking-[0.22em] text-areia">E-mail</span>
+                <span class="text-sm font-light tracking-[0.04em]">gillesarquitetura@gmail.com</span>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/gillesarquitetura" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 text-offwhite/85 hover:text-champanhe transition-colors">
+              <span class="w-10 h-10 border border-hairline group-hover:border-champanhe/60 flex items-center justify-center rounded-[2px] shrink-0 transition-colors">
+                <svg class="w-4 h-4 text-champanhe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </span>
+              <div>
+                <span class="block text-[9.5px] uppercase tracking-[0.22em] text-areia">Instagram</span>
+                <span class="text-sm font-light tracking-[0.04em]">@gillesarquitetura</span>
+              </div>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/gileade-goncalves/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 text-offwhite/85 hover:text-champanhe transition-colors">
+              <span class="w-10 h-10 border border-hairline group-hover:border-champanhe/60 flex items-center justify-center rounded-[2px] shrink-0 transition-colors">
+                <svg class="w-4 h-4 text-champanhe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+              </span>
+              <div>
+                <span class="block text-[9.5px] uppercase tracking-[0.22em] text-areia">LinkedIn</span>
+                <span class="text-sm font-light tracking-[0.04em]">Gileade Gonçalves</span>
+              </div>
+            </a>
+
+            <!-- Localização -->
+            <div class="flex items-center gap-4 text-offwhite/85">
+              <span class="w-10 h-10 border border-hairline flex items-center justify-center rounded-[2px] shrink-0">
+                <svg class="w-4 h-4 text-champanhe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <span class="block text-[9.5px] uppercase tracking-[0.22em] text-areia">Localização</span>
+                <span class="text-sm font-light tracking-[0.04em]">São Paulo, SP — Atendimento presencial e corporativo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Formulário de Solicitação de Proposta -->
+        <div class="lg:col-span-7 reveal">
+          <div class="p-8 sm:p-10 md:p-12 bg-chumbo border border-hairline rounded-[2px]">
+            <h3 class="font-serif text-2xl md:text-3xl font-light text-offwhite">
+              Solicitação de Proposta
+            </h3>
+            <p class="mt-2 text-xs font-light text-areia tracking-[0.04em]">
+              Preencha os dados abaixo para iniciar seu atendimento diretamente pelo WhatsApp.
+            </p>
+
+            <form id="briefingForm" class="mt-8 space-y-6" novalidate>
+              <div>
+                <label for="clientName" class="block text-[10px] uppercase tracking-[0.22em] text-champanhe mb-2">
+                  Nome Completo *
+                </label>
+                <input
+                  id="clientName"
+                  name="clientName"
+                  type="text"
+                  required
+                  placeholder="Como podemos chamá-lo(a)?"
+                  class="w-full bg-transparent border-b border-hairline focus:border-champanhe py-3 text-sm font-light text-offwhite placeholder-areia/50 focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="projectType" class="block text-[10px] uppercase tracking-[0.22em] text-champanhe mb-2">
+                    Tipo de Demanda *
+                  </label>
+                  <select
+                    id="projectType"
+                    name="projectType"
+                    class="w-full bg-transparent border-b border-hairline focus:border-champanhe py-3 text-sm font-light text-offwhite focus:outline-none transition-colors cursor-pointer"
+                  >
+                    <option value="Residencial (Projeto e/ou Obra)">Residencial</option>
+                    <option value="Comercial & Clínica">Comercial &amp; Clínica</option>
+                    <option value="Corporativo">Corporativo</option>
+                    <option value="Execução de Projeto Existente (Turnkey)">Execução de Projeto Existente</option>
+                    <option value="Avaliação Técnica / Laudo / PCI">Avaliação Técnica</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="projectArea" class="block text-[10px] uppercase tracking-[0.22em] text-champanhe mb-2">
+                    Metragem Aproximada (m²)
+                  </label>
+                  <input
+                    id="projectArea"
+                    name="projectArea"
+                    type="text"
+                    placeholder="Ex.: 95 m²"
+                    class="w-full bg-transparent border-b border-hairline focus:border-champanhe py-3 text-sm font-light text-offwhite placeholder-areia/50 focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="clientMessage" class="block text-[10px] uppercase tracking-[0.22em] text-champanhe mb-2">
+                  Detalhes do Projeto ou Obra
+                </label>
+                <textarea
+                  id="clientMessage"
+                  name="clientMessage"
+                  rows="3"
+                  placeholder="Conte brevemente sobre o imóvel, bairro e prazo desejado..."
+                  class="w-full bg-transparent border-b border-hairline focus:border-champanhe py-3 text-sm font-light text-offwhite placeholder-areia/50 focus:outline-none transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Mensagem de validação inline (sem alert) -->
+              <p id="formFeedback" class="text-xs text-champanhe hidden" role="status" aria-live="polite"></p>
+
+              <button
+                type="submit"
+                class="w-full py-4 px-6 bg-champanhe text-chumbo text-[11px] font-medium uppercase tracking-[0.22em] hover:bg-offwhite transition-all duration-300 rounded-[2px] flex items-center justify-center gap-3 cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>Enviar via WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER MINIMALISTA ==================== -->
+  <footer class="bg-chumboDeep border-t border-hairline py-12">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col items-center md:items-start">
+        <span class="font-serif text-xl tracking-[0.34em] text-offwhite">GILLES</span>
+        <p class="mt-2 text-[10.5px] font-light text-areia/80 tracking-[0.04em] text-center md:text-left">
+          &copy; 2026 Gilles Arquitetura e Serviços LTDA &mdash; Todos os direitos reservados.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-6 text-[10px] uppercase tracking-[0.2em] text-areia">
+        <a href="https://instagram.com/gillesarquitetura" target="_blank" rel="noopener noreferrer" class="hover:text-champanhe transition-colors">Instagram</a>
+        <a href="https://www.linkedin.com/in/gileade-goncalves/" target="_blank" rel="noopener noreferrer" class="hover:text-champanhe transition-colors">LinkedIn</a>
+        <a href="#topo" class="inline-flex items-center gap-1.5 text-champanhe hover:text-offwhite transition-colors">
+          <span>Topo</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante Discreto de WhatsApp -->
+  <a
+    href="https://wa.me/5511972235440?text=Ol%C3%A1%20Gileade%2C%20vim%20pelo%20site%20da%20Gilles%20Arquitetura%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-chumboAlt border border-champanhe/50 text-champanhe flex items-center justify-center shadow-2xl hover:bg-champanhe hover:text-chumbo transition-all duration-300"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== MODAL DETALHADO DE PROJETO ==================== -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6 opacity-0 transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProjectTitle"
+  >
+    <div id="projectModalPanel" class="relative w-full max-w-4xl bg-chumboAlt border border-hairline rounded-[2px] overflow-hidden transform scale-95 transition-transform duration-300 max-h-[92vh] flex flex-col">
+      <!-- Botão Fechar -->
+      <button
+        id="closeProjectModalBtn"
+        type="button"
+        aria-label="Fechar detalhes do projeto"
+        class="absolute top-4 right-4 z-10 w-10 h-10 bg-chumboDeep/80 border border-hairline text-offwhite hover:text-champanhe hover:border-champanhe/60 flex items-center justify-center rounded-[2px] transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Conteúdo Rolável do Modal -->
+      <div class="overflow-y-auto grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-7 bg-chumboDeep aspect-[4/3] md:aspect-auto md:min-h-[460px]">
+          <img id="modalProjectImage" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="md:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <p id="modalProjectCategory" class="text-[9.5px] uppercase tracking-[0.28em] text-champanhe"></p>
+            <h3 id="modalProjectTitle" class="mt-2 font-serif text-3xl font-light text-offwhite"></h3>
+            <p id="modalProjectLocation" class="mt-1 text-xs font-light uppercase tracking-[0.18em] text-areia"></p>
+
+            <div class="my-6 h-[1px] w-12 bg-champanhe/50"></div>
+
+            <p class="text-[10px] uppercase tracking-[0.22em] text-champanhe/90 mb-2">Escopo</p>
+            <p id="modalProjectScope" class="text-xs font-light text-offwhite/90 mb-5"></p>
+
+            <p class="text-[10px] uppercase tracking-[0.22em] text-champanhe/90 mb-2">Memorial Descritivo</p>
+            <p id="modalProjectDesc" class="text-sm font-light text-areia leading-[1.8]"></p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-hairline">
+            <a
+              id="modalProjectCta"
+              href="#contato"
+              class="w-full py-3.5 px-5 bg-champanhe text-chumbo text-[10.5px] font-medium uppercase tracking-[0.2em] hover:bg-offwhite transition-colors rounded-[2px] flex items-center justify-center"
+            >
+              Solicitar Projeto Semelhante
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS (Portfólio, Modal, Scroll Reveal, WhatsApp) ==================== -->
+  <script>
+    (function () {
+      // 1. Dados dos 6 Projetos Reais da Gilles Arquitetura
+      const projects = [
+        {
+          id: '136-unik',
+          title: '136 UNIK',
+          location: 'Sacomã, São Paulo',
+          category: 'residencial',
+          categoryLabel: 'Residencial',
+          scope: 'Projeto de Interiores & Execução Completa (Turnkey)',
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+          description:
+            'Integração fluida entre cozinha, jantar, estar e varanda. O projeto combina forro amadeirado contínuo, perfis lineares de LED, marcenaria sob medida em tons claros, contrastes precisos em preto, palhinha natural e jardim vertical, equilibrando funcionalidade cotidiana e acolhimento contemporâneo.',
+        },
+        {
+          id: 'casa-da-reserva',
+          title: 'Casa da Reserva',
+          location: 'Reserva Ibirapitanga, Santa Isabel',
+          category: 'residencial',
+          categoryLabel: 'Residencial',
+          scope: 'Projeto Arquitetônico, Interiores & Execução',
+          image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+          description:
+            'Arquitetura de refúgio e monumentalidade integrada à paisagem. O pé-direito duplo banhado por luz natural e as amplas esquadrias de vidro diluem as fronteiras entre interior e natureza, com curadoria de materiais que equilibra o frescor do mármore, o calor da madeira e a sobriedade dos tons escuros.',
+        },
+        {
+          id: '63-refuge',
+          title: '63 Refuge',
+          location: 'Bosque da Saúde, São Paulo',
+          category: 'residencial',
+          categoryLabel: 'Residencial',
+          scope: 'Projeto de Interiores & Gerenciamento de Obra',
+          image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
+          description:
+            'Oásis urbano concebido sob a premissa do acolhimento absoluto. Texturas naturais, amplos painéis amadeirados e uma iluminação indireta meticulosamente planejada criam um refúgio contemporâneo de desconexão, conforto térmico e serenidade visual.',
+        },
+        {
+          id: 'julius-baer',
+          title: 'Julius Baer',
+          location: 'Faria Lima, São Paulo',
+          category: 'corporativo',
+          categoryLabel: 'Corporativo',
+          scope: 'Implantação Corporativa & Execução Turnkey',
+          image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
+          description:
+            'Arquitetura corporativa e excelência em larga escala no coração financeiro de São Paulo. Divisórias de vidro que maximizam a luz natural, forros amadeirados para conforto acústico e ampla área de descompressão pautada pelo design biofílico, unindo sobriedade institucional e bem-estar.',
+        },
+        {
+          id: 'linde-odontologia',
+          title: 'Lindé Odontologia',
+          location: 'Perdizes, São Paulo',
+          category: 'comercial',
+          categoryLabel: 'Comercial & Clínicas',
+          scope: 'Implantação Comercial, Interiores & Obra Completa',
+          image: 'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1200&q=85',
+          description:
+            'Arquitetura de bem-estar e estética avançada. Iluminação cênica indireta, texturas orgânicas, árvore central escultural e lavabo em pedra iluminada traduzem exclusividade e proporcionam uma atmosfera de relaxamento imediato para a experiência premium do paciente.',
+        },
+        {
+          id: 'cluci-barto',
+          title: 'Cluci & Barto Odontologia',
+          location: 'Tatuapé, São Paulo',
+          category: 'comercial',
+          categoryLabel: 'Comercial & Clínicas',
+          scope: 'Projeto Comercial & Implantação Turnkey',
+          image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85',
+          description:
+            'Design sensorial e identidade de alta performance. A integração de jardins verticais, painéis amadeirados e linhas de LED transforma a recepção em um lounge de alto padrão, rompendo com a frieza tradicional dos espaços de saúde e elevando a percepção de valor da marca.',
+        },
+      ];
+
+      // 2. Renderização do Grid de Projetos
+      const projectsGrid = document.getElementById('projectsGrid');
+
+      function renderProjects(filter = 'todos') {
+        const filtered = filter === 'todos' ? projects : projects.filter((p) => p.category === filter);
+
+        projectsGrid.innerHTML = filtered
+          .map(
+            (project) => `
+          <article
+            data-project-id="${project.id}"
+            class="project-card group cursor-pointer border border-hairline bg-chumboAlt/40 hover:border-champanhe/55 transition-all duration-500 rounded-[2px] overflow-hidden flex flex-col"
+          >
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-chumboDeep">
+              <img
+                src="${project.image}"
+                alt="${project.title} — ${project.location}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/1A1A1A/E6D8C3?text=${encodeURIComponent(project.title)}';"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-chumboDeep/80 via-transparent to-transparent opacity-70 group-hover:opacity-45 transition-opacity duration-500"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 bg-chumboDeep/80 backdrop-blur-sm border border-hairline text-[9px] uppercase tracking-[0.22em] text-champanhe">
+                ${project.categoryLabel}
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-normal text-offwhite group-hover:text-champanhe transition-colors">
+                  ${project.title}
+                </h3>
+                <p class="mt-1 text-[10.5px] uppercase tracking-[0.18em] text-areia">
+                  ${project.location}
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-champanhe/85">
+                <span>Ver Memorial</span>
+                <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        // Associa evento de clique para abrir o modal
+        document.querySelectorAll('.project-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const proj = projects.find((p) => p.id === card.dataset.projectId);
+            if (proj) openProjectModal(proj);
+          });
+        });
+      }
+
+      // 3. Filtros de Portfólio
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-champanhe', 'text-chumbo', 'border-champanhe', 'font-medium');
+            b.classList.add('border-hairline', 'text-areia');
+          });
+          btn.classList.remove('border-hairline', 'text-areia');
+          btn.classList.add('bg-champanhe', 'text-chumbo', 'border-champanhe', 'font-medium');
+          renderProjects(btn.dataset.filter);
+        });
+      });
+
+      renderProjects('todos');
+
+      // 4. Modal de Projeto
+      const projectModal = document.getElementById('projectModal');
+      const projectModalPanel = document.getElementById('projectModalPanel');
+      const closeProjectModalBtn = document.getElementById('closeProjectModalBtn');
+      const modalProjectImage = document.getElementById('modalProjectImage');
+      const modalProjectCategory = document.getElementById('modalProjectCategory');
+      const modalProjectTitle = document.getElementById('modalProjectTitle');
+      const modalProjectLocation = document.getElementById('modalProjectLocation');
+      const modalProjectScope = document.getElementById('modalProjectScope');
+      const modalProjectDesc = document.getElementById('modalProjectDesc');
+      const modalProjectCta = document.getElementById('modalProjectCta');
+
+      function openProjectModal(project) {
+        modalProjectImage.src = project.image;
+        modalProjectImage.alt = `${project.title} — ${project.location}`;
+        modalProjectImage.onerror = function () {
+          this.onerror = null;
+          this.src = `https://placehold.co/900x700/1A1A1A/E6D8C3?text=${encodeURIComponent(project.title)}`;
+        };
+        modalProjectCategory.textContent = project.categoryLabel;
+        modalProjectTitle.textContent = project.title;
+        modalProjectLocation.textContent = project.location;
+        modalProjectScope.textContent = project.scope;
+        modalProjectDesc.textContent = project.description;
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => {
+          projectModal.classList.remove('opacity-0');
+          projectModalPanel.classList.remove('scale-95');
+          projectModalPanel.classList.add('scale-100');
+        });
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.add('opacity-0');
+        projectModalPanel.classList.remove('scale-100');
+        projectModalPanel.classList.add('scale-95');
+        document.body.style.overflow = '';
+
+        setTimeout(() => {
+          projectModal.classList.add('hidden');
+          projectModal.classList.remove('flex');
+        }, 280);
+      }
+
+      closeProjectModalBtn.addEventListener('click', closeProjectModal);
+      modalProjectCta.addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+
+      // 5. Navbar com blur ao rolar
+      const navbar = document.getElementById('navbar');
+      function updateNavbar() {
+        if (window.scrollY > 40) {
+          navbar.classList.add('bg-chumboDeep/90', 'backdrop-blur-md', 'border-hairline');
+          navbar.classList.remove('border-transparent');
+        } else {
+          navbar.classList.remove('bg-chumboDeep/90', 'backdrop-blur-md', 'border-hairline');
+          navbar.classList.add('border-transparent');
+        }
+      }
+      window.addEventListener('scroll', updateNavbar, { passive: true });
+      updateNavbar();
+
+      // 6. Menu Mobile Drawer
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function openMobileMenu() {
+        mobileDrawer.classList.remove('hidden');
+        mobileDrawer.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(() => mobileDrawer.classList.remove('opacity-0'));
+      }
+
+      function closeMobileMenu() {
+        mobileDrawer.classList.add('opacity-0');
+        document.body.style.overflow = '';
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        setTimeout(() => {
+          mobileDrawer.classList.add('hidden');
+          mobileDrawer.classList.remove('flex');
+        }, 280);
+      }
+
+      mobileMenuBtn.addEventListener('click', openMobileMenu);
+      closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+      mobileNavLinks.forEach((link) => link.addEventListener('click', closeMobileMenu));
+
+      // Fechar modais com Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!projectModal.classList.contains('hidden')) closeProjectModal();
+          if (!mobileDrawer.classList.contains('hidden')) closeMobileMenu();
+        }
+      });
+
+      // 7. Scroll Reveal com IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 8. Formulário de Briefing -> Envio Direto para WhatsApp
+      const briefingForm = document.getElementById('briefingForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      briefingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('clientName').value.trim();
+        const type = document.getElementById('projectType').value;
+        const area = document.getElementById('projectArea').value.trim() || 'Não informada';
+        const message = document.getElementById('clientMessage').value.trim() || 'Gostaria de agendar uma conversa inicial.';
+
+        if (!name) {
+          formFeedback.textContent = 'Por favor, informe seu nome para iniciarmos o atendimento.';
+          formFeedback.classList.remove('hidden');
+          document.getElementById('clientName').focus();
+          return;
+        }
+
+        formFeedback.classList.add('hidden');
+
+        const whatsappText = [
+          `Olá Gileade, vim pelo site da Gilles Arquitetura!`,
+          ``,
+          `*Nome:* ${name}`,
+          `*Demanda:* ${type}`,
+          `*Metragem aproximada:* ${area}`,
+          `*Detalhes:* ${message}`,
+        ].join('\n');
+
+        const whatsappUrl = `https://wa.me/5511972235440?text=${encodeURIComponent(whatsappText)}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>
